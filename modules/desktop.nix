@@ -38,7 +38,6 @@ in
       nwg-look
       kdePackages.qt6ct
       rose-pine-hyprcursor
-      polkit_gnome
 
       ntfs3g
       exfat
@@ -119,18 +118,20 @@ in
 
   services.udisks2.enable = true;
 
-  systemd.user.services.polkit-gnome = {
-    description = "PolicyKit GNOME Authentication Agent";
-    after = [ "graphical-session.target" ];
-    wantedBy = [ "graphical-session.target" ];
-    serviceConfig = {
-      Type = "simple";
-      ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
-      Restart = "always";
-      RestartSec = 3;
-      TimeoutStopSec = 10;
-    };
-  };
+  # Uncomment this if you want gnome polkit to autostart
+  # This will autostart it on EVERY DESKTOP SESSION
+  # systemd.user.services.polkit-gnome = {
+  #   description = "PolicyKit GNOME Authentication Agent";
+  #   after = [ "graphical-session.target" ];
+  #   wantedBy = [ "graphical-session.target" ];
+  #   serviceConfig = {
+  #     Type = "simple";
+  #     ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+  #     Restart = "always";
+  #     RestartSec = 3;
+  #     TimeoutStopSec = 10;
+  #   };
+  # };
 
   systemd.user.services.udiskie = {
     description = "udiskie auto-mount";

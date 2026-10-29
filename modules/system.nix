@@ -297,9 +297,11 @@ in
   # Open ports in the firewall.
   networking.firewall.allowedTCPPorts = [
     53317 # localsend
+	3773  # T3Code
   ];
   networking.firewall.allowedUDPPorts = [
     53317 # localsend
+	3773  # T3Code
   ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
@@ -308,6 +310,11 @@ in
   services.postgresql.enable = true;
 
   programs.nix-ld.enable = true;
+  system.activationScripts.usrShareZoneinfo = ''
+    mkdir -p /usr/share
+    ln -sfn /etc/zoneinfo /usr/share/zoneinfo
+  '';
+
   systemd.tmpfiles.rules = [
     "L+ /lib/ld-musl-x86_64.so.1 - - - - ${pkgs.musl}/lib/ld-musl-x86_64.so.1"
     "L+ /bin/bash - - - - ${pkgs.bash}/bin/bash"
