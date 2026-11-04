@@ -87,6 +87,9 @@ in
     };
   };
 
+  services.ddccontrol.enable = true;
+  hardware.i2c.enable = true;
+
   services.resolved = {
     enable = true;
     settings.Resolve = {
@@ -103,7 +106,7 @@ in
     };
   };
   # Set your time zone.
-  time.timeZone = "Asia/Kolkata";
+  time.timeZone = "Asia/Tokyo";
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
@@ -138,6 +141,7 @@ in
       "cups"
       "libvirtd"
       "kvm"
+	  "i2c" #needed for ddcutil
     ];
     shell = pkgs.fish;
   };
@@ -191,6 +195,7 @@ in
     android-tools
     postgresql
     distrobox
+	ddcutil
   ];
 
   environment.sessionVariables = {

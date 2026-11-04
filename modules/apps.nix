@@ -44,7 +44,8 @@
 
       sioyek
       qbittorrent
-
+	  git
+	  git-xet
       ffmpeg
       (python3.withPackages (
         ps: with ps; [
