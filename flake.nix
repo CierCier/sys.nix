@@ -60,7 +60,6 @@
         specialArgs = { inherit inputs; };
         modules = [
           inputs.lanzaboote.nixosModules.lanzaboote
-          inputs.hyprland.nixosModules.default
           ./hosts/oilrig
           ({ pkgs, ... }: {
             nixpkgs.overlays = [
