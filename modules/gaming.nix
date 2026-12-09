@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
 
@@ -27,20 +27,7 @@
     };
   };
 
-  environment.systemPackages = with pkgs; [
-    mangohud
-    gamescope
-    vulkan-tools
-    mesa-demos
-    libva-utils
-    dxvk
-    lutris
-    wineWow64Packages.stable
-    protonplus
-    nvitop
-    umu-launcher
-    lsd
-  ];
+  # Game launchers and overlays live in ~/.dots (cier-env).
 
   systemd.tmpfiles.rules = [
     "d /etc/asusd 0755 root root -"

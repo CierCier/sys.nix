@@ -77,8 +77,7 @@
   security.rtkit.enable = true;
 
   environment.systemPackages = with pkgs; [
-    pavucontrol # audio mixer UI
-    blueman # bluetooth manager
+    blueman # bluetooth manager; pavucontrol lives in ~/.dots (cier-env)
   ];
 
   # Bluetooth (primarily for audio devices)

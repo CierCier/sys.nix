@@ -25,11 +25,6 @@
     };
   };
 
-  hardware.nvidia-container-toolkit = {
-    enable = true;
-    mount-nvidia-executables = true;
-  };
-
   hardware.graphics = {
     enable = true;
     enable32Bit = true;

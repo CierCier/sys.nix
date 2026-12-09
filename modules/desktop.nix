@@ -11,64 +11,22 @@ let
   };
 in
 {
+  # Session, login and filesystem pieces only. What runs inside the session
+  # lives in ~/.dots (cier-env).
   environment.systemPackages =
     (with pkgs; [
-	  swayfx
-
-
-      kitty
-      grim
-      slurp
+      swayfx
       hyprlock
-      hyprpicker
-      brightnessctl
-      playerctl
-      clipse
-      wl-clipboard
-      inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
-      inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default
-      thunar
-      thunar-archive-plugin
-      thunar-volman
-      grimblast
-      hyprlauncher
-      wlogout
-      dunst
-      rofi
-      nwg-look
-      kdePackages.qt6ct
-      rose-pine-hyprcursor
-
+      uwsm
       ntfs3g
       exfat
       dosfstools
       btrfs-progs
-
-      udiskie
-      hypridle
-      kdePackages.qtstyleplugin-kvantum
       fcitx5
       fcitx5-gtk
       kdePackages.fcitx5-qt
-      uwsm
-      qt6.qtwayland
-      qt6.qtmultimedia
-      qt6.qtbase
-      qt6.qtsvg
-      qt6.qtdeclarative
-      qt6.qt5compat
-      qt6.qtimageformats
-      qt6.qtshadertools
-      qt6.qttools
-      kdePackages.qqc2-desktop-style
-      fishPlugins.pure
-      fishPlugins.async-prompt
-      # hyprlandPlugins.csgo-vulkan-fix  # replaced by flake version below
       gtk4
-      glib
       portaudio
-      whitesur-gtk-theme
-      rose-pine-icon-theme
     ])
     ++ [
       rhine-labs-theme

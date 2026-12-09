@@ -1,11 +1,7 @@
 { pkgs, ... }:
 
 {
-  environment.systemPackages = with pkgs; [
-    adwaita-icon-theme
-    rose-pine-cursor
-  ];
-
+  # Icon and cursor packages live in ~/.dots (cier-env).
   fonts = {
     enableDefaultPackages = true;
     packages = with pkgs; [

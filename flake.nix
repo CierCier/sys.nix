@@ -13,9 +13,6 @@
       url = "github:hyprwm/hyprland-plugins";
     };
 
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-    };
 
 	# umbriel = {
 	#   url = "github:noctalia-dev/umbriel";
@@ -26,12 +23,6 @@
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
-    quickshell = {
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
-    };
-    tg = {
-      url = "git+https://tangled.org/aly.codes/tg";
-    };
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
     };
@@ -46,11 +37,8 @@
       nixpkgs-unstable,
       hyprland,
       hyprland-plugins,
-      noctalia,
 	  # delta,
       # herdr,
-      quickshell,
-      tg,
       ...
     }@inputs:
     let

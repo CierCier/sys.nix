@@ -185,23 +185,35 @@ in
     ACTION=="add", SUBSYSTEM=="tty", SUBSYSTEMS=="usb", ATTRS{idVendor}=="10c4|303a|1a86", MODE="0666"
   '';
 
+  # Rescue kit and root-level tools only. Everything the dotfiles run lives in
+  # ~/.dots (nix profile: cier-env).
   environment.systemPackages = with pkgs; [
     vim
-    neovim
     wget
     git
-    gh
     curl
-    btop-cuda
+    foot # fallback terminal if the user profile is broken
+
+    # Common utilities the base system lacks (coreutils, findutils, grep, sed,
+    # awk, tar, xz, less, strace, rsync and iproute2 are already in the base)
+    binutils # strings, objdump, nm, readelf, ld, ar
+    file
+    lsof
+    psmisc # killall, pstree, fuser
+    htop
+    tree
+    unzip
+    zip
+    jq
+    bc
+    gnumake
+    dnsutils # dig, nslookup
+    traceroute
+
     bubblewrap
-    patchelf
     compat.ldconfig-wrapper
     keyd
-    android-tools
     postgresql
-    distrobox
-	ddcutil
-	gcc # everything needs gcc for some reason
   ];
 
   environment.sessionVariables = {
