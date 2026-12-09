@@ -2,7 +2,7 @@
   description = "NixOS configuration";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     hyprland = {
@@ -15,27 +15,28 @@
 
     noctalia = {
       url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    herdr = {
-      url = "github:ogulcancelik/herdr";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+	# umbriel = {
+	#   url = "github:noctalia-dev/umbriel";
+	# };
+
+	# herdr = {
+    #   url = "github:ogulcancelik/herdr";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     quickshell = {
       url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     tg = {
       url = "git+https://tangled.org/aly.codes/tg";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
+	# delta.url = "github:zed-industries/delta-nix";
   };
 
   outputs =
@@ -46,7 +47,8 @@
       hyprland,
       hyprland-plugins,
       noctalia,
-      herdr,
+	  # delta,
+      # herdr,
       quickshell,
       tg,
       ...
@@ -64,7 +66,8 @@
           ({ pkgs, ... }: {
             nixpkgs.overlays = [
               (final: prev: {
-                llvmPackages_22 = nixpkgs-unstable.legacyPackages.${system}.llvmPackages_22;
+                # nixos-26.05 rusty-v8 fails `gn gen`; pull cached deno from unstable
+                deno = nixpkgs-unstable.legacyPackages.${system}.deno;
               })
             ];
           })

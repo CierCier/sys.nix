@@ -174,6 +174,11 @@ in
     substituters = [ "https://hyprland.cachix.org" ];
     trusted-substituters = [ "https://hyprland.cachix.org" ];
     trusted-public-keys = [ "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=" ];
+
+	extra-substituters = [ "https://umbriel.cachix.org" ];
+	extra-trusted-public-keys = [
+      "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
+    ];
   };
   # ESP32 / ttyACMx auto a+rw
   services.udev.extraRules = ''
@@ -196,6 +201,7 @@ in
     postgresql
     distrobox
 	ddcutil
+	gcc # everything needs gcc for some reason
   ];
 
   environment.sessionVariables = {
@@ -214,7 +220,7 @@ in
   };
   programs.coolercontrol.enable = true;
   services.openssh = {
-    enable = true;
+    enable = false;
     settings = {
       PermitRootLogin = "no";
       # Kept on per your choice: no ~/.ssh/authorized_keys exists yet,
@@ -229,7 +235,7 @@ in
     };
   };
   # Brute-force protection for SSH (default sshd jail, auto sets LogLevel VERBOSE)
-  services.fail2ban.enable = true;
+  services.fail2ban.enable = false;
 
   services.logind.settings = {
     Login = {
@@ -388,6 +394,7 @@ in
       pango
       dbus
       portaudio
+	  ncurses
     ])
     ++ [
       config.hardware.nvidia.package

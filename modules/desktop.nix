@@ -108,6 +108,8 @@ in
       pkgs.qt6.qtvirtualkeyboard
     ];
   };
+
+
   xdg.portal = {
     enable = true;
     extraPortals = [

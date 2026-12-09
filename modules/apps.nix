@@ -11,8 +11,6 @@
       chromium
       mpv
       imv
-      obs-studio
-      discord
       jq
       unzip
       p7zip
@@ -58,8 +56,9 @@
       icu # needed for some libs
     ])
     ++ [
-      inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
+      # inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
       inputs.tg.packages.${pkgs.stdenv.hostPlatform.system}.default
+	  # inputs.delta.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 
   services.flatpak.enable = true;
