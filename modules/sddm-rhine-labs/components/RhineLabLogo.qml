@@ -42,7 +42,7 @@ Item {
         anchors.centerIn: parent
         width: parent.width
         height: parent.height
-        source: "../assets/RhineLogoAnimatedTransparentFinal.png"
+        source: "../assets/RhineLogoBlack.png"
         fillMode: Image.PreserveAspectFit
         opacity: logoRoot.isIdle && !logoRoot.animationFinished ? 0.0 : (1.0 - logoRoot.transitionProgress)
     }
@@ -52,7 +52,8 @@ Item {
         anchors.centerIn: parent
         width: parent.width
         height: parent.height
-        source: "../assets/RhineLogoAnimatedFinalBlack.png"
+        // White: the login logo sits on the night sky.
+        source: "../assets/RhineLogoAnimatedTransparentFinal.png"
         fillMode: Image.PreserveAspectFit
         opacity: logoRoot.transitionProgress
     }
@@ -62,7 +63,7 @@ Item {
         anchors.centerIn: parent
         width: parent.width
         height: parent.height
-        source: "../assets/RhineLogoAnimatedTransparent.gif"
+        source: "../assets/RhineLogoAnimatedBlack.gif"
         fillMode: Image.PreserveAspectFit
         playing: logoRoot.isIdle
         cache: false

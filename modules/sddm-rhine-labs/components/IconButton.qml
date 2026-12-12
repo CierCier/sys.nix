@@ -30,9 +30,19 @@ Item {
     property int borderSize: 0
     property color borderColor: isActive ? iconButton.activeContentColor : iconButton.contentColor
     property int preferredWidth: -1
+    // Frosted background (see Glass.qml); glassSource is the item to blur.
+    property bool glass: false
+    property Item glassSource: null
 
     width: preferredWidth !== -1 ? (preferredWidth * Config.generalScale) : buttonContentRow.width // childrenRect doesn't update for some reason
     height: iconSize * 2 * Config.generalScale
+
+    Glass {
+        anchors.fill: parent
+        visible: iconButton.glass
+        source: iconButton.glassSource
+        radius: iconButton.borderRadius * Config.generalScale
+    }
 
     Rectangle {
         id: buttonBackground

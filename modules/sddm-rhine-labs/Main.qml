@@ -1,8 +1,6 @@
 import "."
 import QtQuick
 import SddmComponents
-import QtQuick.Effects
-import QtMultimedia
 import "components"
 
 Item {
@@ -13,6 +11,11 @@ Item {
     TextConstants {
         id: textConstants
     }
+
+    // Bundled so the theme works without system fonts.
+    FontLoader { source: "fonts/BodoniModa-Regular.ttf" }
+    FontLoader { source: "fonts/BodoniModa-Italic.ttf" }
+    FontLoader { source: "fonts/BodoniModa-SemiBold.ttf" }
 
     property bool capsLockOn: false
     Component.onCompleted: {
@@ -36,13 +39,7 @@ Item {
             }
             PropertyChanges {
                 target: loginScreen.loginContainer
-                scale: 0.5
-            }
-            PropertyChanges {
-                target: backgroundEffect
-                blurMax: Config.lockScreenBlur
-                brightness: Config.lockScreenBrightness
-                saturation: Config.lockScreenSaturation
+                scale: 0.96
             }
         },
         State {
@@ -59,32 +56,19 @@ Item {
                 target: loginScreen.loginContainer
                 scale: 1.0
             }
-            PropertyChanges {
-                target: backgroundEffect
-                blurMax: Config.loginScreenBlur
-                brightness: Config.loginScreenBrightness
-                saturation: Config.loginScreenSaturation
-            }
         }
     ]
     transitions: Transition {
         enabled: Config.enableAnimations
         PropertyAnimation {
-            duration: 1600
+            duration: 900
             properties: "opacity"
             easing.type: Easing.OutExpo
         }
         PropertyAnimation {
-            duration: 800
-            properties: "blurMax"
-        }
-        PropertyAnimation {
-            duration: 800
-            properties: "brightness"
-        }
-        PropertyAnimation {
-            duration: 800
-            properties: "saturation"
+            duration: 700
+            properties: "scale"
+            easing.type: Easing.OutExpo
         }
     }
 
@@ -96,92 +80,11 @@ Item {
         width: geometry.width
         height: geometry.height
 
-        Rectangle {
-            id: blackBackground
+        Backdrop {
+            id: backdrop
             anchors.fill: parent
-            color: "black"
-            visible: root.state === "lockState"
-            z: 0
-        }
-
-        Item {
-            id: backgroundImage
-            anchors.fill: parent
-            visible: root.state === "loginState"
-
-            property var backgroundList: ["bg0.png", "bg1.png", "bg2.png", "bg3.png", "bg4.png", "bg5.png"]
-            property int currentBgIndex: 0
-            property int nextBgIndex: 1
-
-            Timer {
-                interval: 10000
-                running: true
-                repeat: true
-                onTriggered: crossFadeAnim.start()
-            }
-
-            SequentialAnimation {
-                id: crossFadeAnim
-                NumberAnimation {
-                    target: backdropSource2
-                    property: "opacity"
-                    from: 0.0
-                    to: 1.0
-                    duration: 2500
-                    easing.type: Easing.InOutQuad
-                }
-                ScriptAction {
-                    script: {
-                        backgroundImage.currentBgIndex = backgroundImage.nextBgIndex;
-                        backgroundImage.nextBgIndex = (backgroundImage.nextBgIndex + 1) % backgroundImage.backgroundList.length;
-                        backdropSource2.opacity = 0.0;
-                    }
-                }
-            }
-
-            Item {
-                id: slideshowContainer
-                anchors.fill: parent
-                visible: false
-                
-                Image {
-                    id: backdropSource1
-                    anchors.fill: parent
-                    source: "backgrounds/" + backgroundImage.backgroundList[backgroundImage.currentBgIndex]
-                    fillMode: Image.PreserveAspectCrop
-                    cache: true
-                    mipmap: true
-                }
-
-                Image {
-                    id: backdropSource2
-                    anchors.fill: parent
-                    source: "backgrounds/" + backgroundImage.backgroundList[backgroundImage.nextBgIndex]
-                    fillMode: Image.PreserveAspectCrop
-                    cache: true
-                    mipmap: true
-                    opacity: 0.0
-                }
-            }
-
-            ShaderEffectSource {
-                id: slideshowShaderSource
-                anchors.fill: parent
-                sourceItem: slideshowContainer
-                live: true
-                hideSource: true
-            }
-        }
-        MultiEffect {
-            // Background effects
-            id: backgroundEffect
-            property real blurMax: 0
-            source: slideshowShaderSource
-            anchors.fill: parent
-            visible: root.state === "loginState"
-            blurEnabled: blurMax > 0
-            blur: blurMax > 0 ? 1.0 : 0.0
-            autoPaddingEnabled: false
+            animate: Config.enableAnimations
+            loud: root.state === "lockState" ? 1.0 : 0.0
         }
 
         Item {
@@ -202,6 +105,7 @@ Item {
             }
             LoginScreen {
                 id: loginScreen
+                blurSource: backdrop
                 z: root.state === "loginState" ? 2 : 1
                 anchors.fill: parent
                 enabled: root.state === "loginState"
@@ -211,13 +115,22 @@ Item {
                 }
             }
         }
-        
+
         RhineLabLogo {
             id: rhineLabLogo
             z: 10
             isIdle: root.state === "lockState"
+            scale: isIdle ? 1.0 : 0.36
             x: isIdle ? (mainFrame.width - width) / 2 : loginScreen.logoTargetX
-            y: isIdle ? (mainFrame.height - height) / 2 : loginScreen.logoTargetY
+            y: isIdle ? (mainFrame.height - height) / 2 - 40 : loginScreen.logoTargetY
+
+            Behavior on scale {
+                enabled: Config.enableAnimations
+                NumberAnimation {
+                    duration: 800
+                    easing.type: Easing.OutExpo
+                }
+            }
         }
     }
 }

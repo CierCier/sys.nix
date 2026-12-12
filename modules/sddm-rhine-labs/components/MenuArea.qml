@@ -12,6 +12,8 @@ Item {
 
         IconButton {
             id: sessionButton
+            glass: true
+            glassSource: loginScreen.blurSource
             property bool showLabel: Config.sessionDisplaySessionName
             preferredWidth: showLabel ? (Config.sessionButtonWidth === -1 ? undefined : Config.sessionButtonWidth) : Config.menuAreaButtonsSize
             height: Config.menuAreaButtonsSize * Config.generalScale
@@ -43,21 +45,9 @@ Item {
                 id: popup
                 parent: sessionButton
                 padding: Config.menuAreaPopupsPadding
-                background: Rectangle {
-                    color: Config.menuAreaPopupsBackgroundColor
-                    opacity: Config.menuAreaPopupsBackgroundOpacity
+                background: Glass {
+                    source: loginScreen.blurSource
                     radius: Config.menuAreaButtonsBorderRadius * Config.generalScale
-
-                    Rectangle {
-                        anchors.fill: parent
-                        visible: Config.menuAreaPopupsBorderSize > 0
-                        radius: parent.radius
-                        color: "transparent"
-                        border {
-                            color: Config.menuAreaPopupsBorderColor
-                            width: Config.menuAreaPopupsBorderSize * Config.generalScale
-                        }
-                    }
                 }
                 dim: true
                 Overlay.modal: Rectangle {
@@ -104,6 +94,8 @@ Item {
 
         IconButton {
             id: layoutButton
+            glass: true
+            glassSource: loginScreen.blurSource
 
             property bool showLabel: Config.layoutDisplayLayoutName
 
@@ -156,21 +148,9 @@ Item {
                 id: popup
                 parent: layoutButton
                 padding: Config.menuAreaPopupsPadding
-                background: Rectangle {
-                    color: Config.menuAreaPopupsBackgroundColor
-                    opacity: Config.menuAreaPopupsBackgroundOpacity
+                background: Glass {
+                    source: loginScreen.blurSource
                     radius: Config.menuAreaButtonsBorderRadius * Config.generalScale
-
-                    Rectangle {
-                        anchors.fill: parent
-                        visible: Config.menuAreaPopupsBorderSize > 0
-                        radius: parent.radius
-                        color: "transparent"
-                        border {
-                            color: Config.menuAreaPopupsBorderColor
-                            width: Config.menuAreaPopupsBorderSize * Config.generalScale
-                        }
-                    }
                 }
                 focus: visible
                 dim: true
@@ -216,6 +196,8 @@ Item {
 
         IconButton {
             id: keyboardButton
+            glass: true
+            glassSource: loginScreen.blurSource
 
             height: Config.menuAreaButtonsSize * Config.generalScale
             width: Config.menuAreaButtonsSize * Config.generalScale
@@ -246,6 +228,8 @@ Item {
 
         IconButton {
             id: powerButton
+            glass: true
+            glassSource: loginScreen.blurSource
 
             height: Config.menuAreaButtonsSize * Config.generalScale
             width: Config.menuAreaButtonsSize * Config.generalScale
@@ -272,21 +256,9 @@ Item {
             Popup {
                 id: popup
                 parent: powerButton
-                background: Rectangle {
-                    color: Config.menuAreaPopupsBackgroundColor
-                    opacity: Config.menuAreaPopupsBackgroundOpacity
+                background: Glass {
+                    source: loginScreen.blurSource
                     radius: Config.menuAreaButtonsBorderRadius * Config.generalScale
-
-                    Rectangle {
-                        anchors.fill: parent
-                        visible: Config.menuAreaPopupsBorderSize > 0
-                        radius: parent.radius
-                        color: "transparent"
-                        border {
-                            color: Config.menuAreaPopupsBorderColor
-                            width: Config.menuAreaPopupsBorderSize * Config.generalScale
-                        }
-                    }
                 }
                 dim: true
                 padding: Config.menuAreaPopupsPadding
