@@ -230,7 +230,8 @@ in
     enable = true;
     enableSSHSupport = true;
   };
-  programs.coolercontrol.enable = true;
+  # Disabled: unused and adds ~3.1s to boot (2s startup_delay + liquidctl probe).
+  programs.coolercontrol.enable = false;
   services.openssh = {
     enable = false;
     settings = {

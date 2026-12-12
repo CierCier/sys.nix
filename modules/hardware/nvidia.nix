@@ -1,5 +1,20 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 {
+  # Stop loading nvidia_uvm synchronously in systemd-modules-load.service (~2.5s stall);
+  # expose setuid nvidia-modprobe where libcuda expects it so CUDA loads it on demand.
+  boot.kernelModules.nvidia_uvm = lib.mkForce false;
+
+  security.wrappers.nvidia-modprobe = {
+    owner = "root";
+    group = "root";
+    setuid = true;
+    source = "${pkgs.nvidia-modprobe}/bin/nvidia-modprobe";
+  };
+
+  systemd.tmpfiles.rules = [
+    "L+ /usr/bin/nvidia-modprobe - - - - /run/wrappers/bin/nvidia-modprobe"
+  ];
+
   hardware.nvidia = {
     modesetting.enable = true;
     powerManagement.enable = true;

@@ -57,7 +57,11 @@ in
 
   services.displayManager.sddm = {
     enable = true;
-    wayland.enable = true;
+    wayland = {
+      enable = true;
+      # Override plasma6's default kwin compositor for faster greeter startup.
+      compositor = "weston";
+    };
     theme = "rhine-labs";
     extraPackages = [
       rhine-labs-theme
