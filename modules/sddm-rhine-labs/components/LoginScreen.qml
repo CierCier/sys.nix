@@ -46,8 +46,12 @@ Item {
     readonly property real margin: Math.max(48, width * 0.05)
     readonly property real cardWidth: 400
     // Logo is a 400x200 item whose 200px mark scales to 0.36 (72px).
-    readonly property real logoTargetX: margin - 200 + 36
-    readonly property real logoTargetY: 34 - 100 + 36
+    // Corner logo: the 400×200 logo item scales about its centre, and its mark
+    // starts 90 px left of and 88 px above that centre at full size. Place the
+    // mark's top-left at (margin, 38).
+    readonly property real logoScale: 0.6
+    readonly property real logoTargetX: margin - 200 + 90 * logoScale
+    readonly property real logoTargetY: 38 - 100 + 88 * logoScale
 
     function login() {
         var user = foundUsers ? userName : userInput.text;

@@ -120,7 +120,7 @@ Item {
             id: rhineLabLogo
             z: 10
             isIdle: root.state === "lockState"
-            scale: isIdle ? 1.0 : 0.36
+            scale: isIdle ? 1.0 : loginScreen.logoScale
             x: isIdle ? (mainFrame.width - width) / 2 : loginScreen.logoTargetX
             y: isIdle ? (mainFrame.height - height) / 2 - 40 : loginScreen.logoTargetY
 
