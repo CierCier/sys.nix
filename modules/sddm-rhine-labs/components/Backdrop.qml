@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Effects
 
 // Backdrop: Kristen under the open sky (Lone Trail CG 38_i12), blurred on the
 // lock screen, with a star-chart rig and scattered Bodoni capitals there.
@@ -31,38 +30,42 @@ Item {
     }
 
     Image {
-        id: sky
         anchors.fill: parent
         source: "../art/sky.jpg"
         fillMode: Image.PreserveAspectCrop
         smooth: true
-        visible: false
+        // Fully covered by the blurred copy on the lock screen.
+        visible: backdrop.loud < 1
     }
 
-    // Blurred on the lock screen, sharp on login (follows loud).
-    MultiEffect {
+    // Pre-blurred copy faded in on the lock screen (follows loud). A static
+    // image instead of a live blur keeps the iGPU idle.
+    Image {
         anchors.fill: parent
-        source: sky
-        autoPaddingEnabled: false
-        blurEnabled: true
-        blurMax: 64
-        blur: backdrop.loud
+        source: "../art/sky-blur.jpg"
+        fillMode: Image.PreserveAspectCrop
+        smooth: true
+        opacity: backdrop.loud
+        visible: opacity > 0
     }
 
     // Slow dotted orbit, lock screen only.
     Item {
+        id: orbit
         opacity: backdrop.loud
         x: backdrop.sphereX - width / 2
         y: backdrop.sphereY - height / 2
         width: backdrop.height * 0.9
         height: width
 
-        RotationAnimation on rotation {
-            running: backdrop.animate
-            from: 0
-            to: 360
-            duration: 240000
-            loops: Animation.Infinite
+        // One turn per 4 minutes, stepped at 20 fps: an animation redraws the
+        // whole screen every frame (144 Hz cost a third of the iGPU), and steps
+        // this small look continuous. Stops once hidden.
+        Timer {
+            interval: 50
+            repeat: true
+            running: backdrop.animate && backdrop.loud > 0
+            onTriggered: orbit.rotation = (orbit.rotation + 0.075) % 360
         }
 
         Canvas {
