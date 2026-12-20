@@ -9,7 +9,10 @@
 
   boot.kernel.sysctl = {
     "vm.max_map_count" = 2147483642;
-    "vm.swappiness" = 10; # swap less aggressively with 16GB RAM
+    # Favor compressing cold pages into zram before hitting NVMe swap;
+    # page-cluster=0 avoids pointless readahead on compressed RAM pages.
+    "vm.swappiness" = 60;
+    "vm.page-cluster" = 0;
   };
 
   programs.gamemode = {

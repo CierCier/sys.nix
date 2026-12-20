@@ -17,7 +17,10 @@
 
   hardware.nvidia = {
     modesetting.enable = true;
-    powerManagement.enable = true;
+    powerManagement = {
+      enable = true;
+      finegrained = true;
+    };
     open = true;
     videoAcceleration = true;
     nvidiaSettings = true;

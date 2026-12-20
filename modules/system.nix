@@ -170,14 +170,10 @@ in
       "root"
       "@wheel"
     ];
-    auto-optimise-store = true;
-    substituters = [ "https://hyprland.cachix.org" ];
-    trusted-substituters = [ "https://hyprland.cachix.org" ];
-    trusted-public-keys = [ "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=" ];
-
-	extra-substituters = [ "https://umbriel.cachix.org" ];
-	extra-trusted-public-keys = [
-      "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
+    # nix.optimise.automatic handles daily deduplication without slowing builds
+    extra-substituters = [ "https://hyprland.cachix.org" ];
+    extra-trusted-public-keys = [
+      "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
     ];
   };
   # ESP32 / ttyACMx auto a+rw
@@ -283,21 +279,21 @@ in
   services.smartd.enable = true;
   # Monthly btrfs scrub on all btrfs mounts (/, /home, /nix share device)
   services.btrfs.autoScrub.enable = true;
-  # Local rollback only (no off-disk backup yet): hourly snapshots of /home,
-  # keep 10 hourly / 10 daily / 4 weekly. / is top-level subvol so only /home
-  # gets snapper for now; add restic to USB/cloud later for real backup.
-  services.snapper.configs.home = {
-    SUBVOLUME = "/home";
-    ALLOW_USERS = [ "cier" ];
-    TIMELINE_CREATE = true;
-    TIMELINE_CLEANUP = true;
-    TIMELINE_LIMIT_HOURLY = 4;
-    TIMELINE_LIMIT_DAILY = 2;
-    TIMELINE_LIMIT_WEEKLY = 1;
-    TIMELINE_LIMIT_MONTHLY = 0;
-    TIMELINE_LIMIT_YEARLY = 0;
+
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
+    algorithm = "zstd";
   };
-  virtualisation.docker.enable = true;
+
+  virtualisation.docker = {
+    enable = true;
+    autoPrune = {
+      enable = true;
+      dates = "weekly";
+      flags = [ "--all" ];
+    };
+  };
   # Was enabled but never initialized (`waydroid status` uninitialized);
   # disabled per your call to save resources. Re-enable + `waydroid init` if needed.
   virtualisation.waydroid.enable = false;
@@ -309,8 +305,6 @@ in
       pkgs.brlaser
       pkgs.brscan4
     ];
-    openFirewall = true;
-    defaultShared = true;
   };
 
   hardware.sane = {
@@ -321,17 +315,28 @@ in
   # Open ports in the firewall.
   networking.firewall.allowedTCPPorts = [
     53317 # localsend
-	3773  # T3Code
   ];
   networking.firewall.allowedUDPPorts = [
     53317 # localsend
-	3773  # T3Code
   ];
+  # Expose T3Code (3773) only on private networks (RFC1918, IPv6 ULA/link-local, Tailscale)
+  networking.firewall.extraCommands = ''
+    for subnet in 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16; do
+      iptables -w -A nixos-fw -s "$subnet" -p tcp --dport 3773 -j nixos-fw-accept
+      iptables -w -A nixos-fw -s "$subnet" -p udp --dport 3773 -j nixos-fw-accept
+    done
+    for subnet in fc00::/7 fe80::/10; do
+      ip6tables -w -A nixos-fw -s "$subnet" -p tcp --dport 3773 -j nixos-fw-accept
+      ip6tables -w -A nixos-fw -s "$subnet" -p udp --dport 3773 -j nixos-fw-accept
+    done
+    ip46tables -A nixos-fw -i tailscale0 -p tcp --dport 3773 -j nixos-fw-accept
+    ip46tables -A nixos-fw -i tailscale0 -p udp --dport 3773 -j nixos-fw-accept
+  '';
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 
-  # postgresql services
-  services.postgresql.enable = true;
+  # Disabled: run PostgreSQL per-project instead of as an always-on daemon.
+  services.postgresql.enable = false;
 
   programs.nix-ld.enable = true;
   system.activationScripts.usrShareZoneinfo = ''

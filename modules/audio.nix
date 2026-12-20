@@ -81,6 +81,9 @@
   ];
 
   # Bluetooth (primarily for audio devices)
-  hardware.bluetooth.enable = true;
+  hardware.bluetooth = {
+    enable = true;
+    settings.General.Experimental = true; # exposes battery levels to UPower/shell widgets
+  };
   services.blueman.enable = true;
 }

@@ -3,41 +3,41 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    # nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     hyprland = {
-		url = "github:hyprwm/Hyprland";
-	};
-
-    hyprland-plugins = {
-      url = "github:hyprwm/hyprland-plugins";
+      url = "github:hyprwm/Hyprland";
     };
 
+    # hyprland-plugins = {
+    #   url = "github:hyprwm/hyprland-plugins";
+    # };
 
-	# umbriel = {
-	#   url = "github:noctalia-dev/umbriel";
-	# };
+    # umbriel = {
+    #   url = "github:noctalia-dev/umbriel";
+    # };
 
-	# herdr = {
+    # herdr = {
     #   url = "github:ogulcancelik/herdr";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
-	# delta.url = "github:zed-industries/delta-nix";
+    # delta.url = "github:zed-industries/delta-nix";
   };
 
   outputs =
     {
       self,
       nixpkgs,
-      nixpkgs-unstable,
+      # nixpkgs-unstable,
       hyprland,
-      hyprland-plugins,
-	  # delta,
+      # hyprland-plugins,
+      # delta,
       # herdr,
       ...
     }@inputs:
@@ -51,14 +51,14 @@
         modules = [
           inputs.lanzaboote.nixosModules.lanzaboote
           ./hosts/oilrig
-          ({ pkgs, ... }: {
-            nixpkgs.overlays = [
-              (final: prev: {
-                # nixos-26.05 rusty-v8 fails `gn gen`; pull cached deno from unstable
-                deno = nixpkgs-unstable.legacyPackages.${system}.deno;
-              })
-            ];
-          })
+          # ({ pkgs, ... }: {
+          #   nixpkgs.overlays = [
+          #     (final: prev: {
+          #       # nixos-26.05 rusty-v8 fails `gn gen`; pull cached deno from unstable
+          #       deno = nixpkgs-unstable.legacyPackages.${system}.deno;
+          #     })
+          #   ];
+          # })
         ];
       };
       # compat alias for /etc/nixos#nixos
