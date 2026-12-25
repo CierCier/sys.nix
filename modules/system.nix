@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -22,8 +23,12 @@ in
     pkiBundle = "/var/lib/sbctl";
   };
 
-  # Use latest kernel.
-  boot.kernelPackages = pkgs.linuxPackages_zen;
+  # CachyOS kernel. The pinned overlay also supplies the matching NVIDIA driver.
+  nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
+  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+
+  # The kernel is built without INTEL_IOMMU_DEFAULT_ON, so VT-d needs opting in.
+  boot.kernelParams = [ "intel_iommu=on" ];
 
   # Additional kernel modules for hardware support
   boot.kernelModules = [
@@ -171,9 +176,13 @@ in
       "@wheel"
     ];
     # nix.optimise.automatic handles daily deduplication without slowing builds
-    extra-substituters = [ "https://hyprland.cachix.org" ];
+    extra-substituters = [
+      "https://hyprland.cachix.org"
+      "https://cache.lantian.pub/lantian" # nix-cachyos-kernel
+    ];
     extra-trusted-public-keys = [
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
     ];
   };
   # ESP32 / ttyACMx auto a+rw

@@ -21,6 +21,8 @@
       enable = true;
       finegrained = true;
     };
+    # nvidia-powerd: shift power budget between CPU and GPU under load.
+    dynamicBoost.enable = true;
     open = true;
     videoAcceleration = true;
     nvidiaSettings = true;

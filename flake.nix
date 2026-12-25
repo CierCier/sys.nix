@@ -27,6 +27,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Do not make this follow nixpkgs: the CachyOS patches must match its pinned
+    # kernel sources, and the binary cache is built from that pin.
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+
     # delta.url = "github:zed-industries/delta-nix";
   };
 
