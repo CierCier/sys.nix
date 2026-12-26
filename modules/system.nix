@@ -196,6 +196,7 @@ in
     vim
     wget
     git
+    jujutsu
     curl
     foot # fallback terminal if the user profile is broken
 
