@@ -44,9 +44,10 @@ in
     package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
     portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
   };
-  services.desktopManager.plasma6.enable = true;
   services.displayManager.defaultSession = "hyprland";
 
+  services.accounts-daemon.enable = true; # user info for noctalia
+  services.fwupd.enable = true;
   services.upower.enable = true;
   # Disabled: conflicts with asusd on ASUS laptops (both claim platform_profile).
   # asusd + supergfxd own performance/power; upower stays for battery/suspend signals.
@@ -56,17 +57,14 @@ in
 
   services.displayManager.sddm = {
     enable = true;
-    wayland = {
-      enable = true;
-      # Override plasma6's default kwin compositor for faster greeter startup.
-      compositor = "weston";
-    };
+    wayland.enable = true;
     theme = "rhine-labs";
     extraPackages = [
       rhine-labs-theme
       pkgs.qt6.qtmultimedia
       pkgs.qt6.qt5compat
       pkgs.qt6.qtvirtualkeyboard
+      pkgs.qt6.qtsvg # theme icons
     ];
   };
 
