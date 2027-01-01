@@ -15,7 +15,6 @@ in
   # lives in ~/.dots (cier-env).
   environment.systemPackages =
     (with pkgs; [
-      swayfx
       hyprlock
       uwsm
       ntfs3g
