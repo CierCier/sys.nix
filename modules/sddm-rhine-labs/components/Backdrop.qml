@@ -212,7 +212,7 @@ Item {
 
     }
 
-    // Scattered capitals: L O N E  T R A I L.
+    // Scattered capitals: A N N O  D O M I N I.
     Item {
         anchors.fill: parent
         opacity: backdrop.loud
@@ -220,15 +220,16 @@ Item {
         Repeater {
             // [letter, x, y, size, colour, mirrored, opacity]
             model: [
-                ["L", 0.115, 0.17, 150, "ink", false, 1.0],
-                ["O", 0.04, 0.66, 104, "ink", false, 1.0],
-                ["N", 0.655, 0.03, 96, "ink", false, 1.0],
-                ["E", 0.30, 0.52, 84, "ink", true, 0.95],
-                ["T", 0.885, 0.20, 120, "ghost", false, 0.9],
-                ["R", 0.165, 0.42, 92, "ghost", false, 0.85],
-                ["A", 0.765, 0.47, 110, "blue", false, 1.0],
-                ["I", 0.42, 0.05, 76, "ink", false, 0.9],
-                ["L", 0.955, 0.60, 170, "ink", true, 1.0]
+                ["A", 0.115, 0.17, 150, "ink", false, 1.0],
+                ["N", 0.165, 0.42, 92, "ghost", false, 0.85],
+                ["N", 0.04, 0.66, 104, "ink", false, 1.0],
+                ["O", 0.19, 0.74, 84, "ink", false, 0.95],
+                ["D", 0.42, 0.05, 76, "star", false, 0.9],
+                ["O", 0.655, 0.03, 96, "star", false, 1.0],
+                ["M", 0.875, 0.20, 120, "ghost", false, 0.9],
+                ["I", 0.765, 0.47, 110, "blue", false, 1.0],
+                ["N", 0.935, 0.60, 170, "ink", true, 1.0],
+                ["I", 0.80, 0.76, 84, "ink", false, 0.95]
             ]
             delegate: Text {
                 required property var modelData
@@ -237,7 +238,7 @@ Item {
                 text: modelData[0]
                 font.family: "Bodoni Moda"
                 font.pixelSize: modelData[3]
-                color: modelData[4] === "blue" ? backdrop.blue : (modelData[4] === "ghost" ? backdrop.ghost : backdrop.ink)
+                color: ({ ink: backdrop.ink, blue: backdrop.blue, ghost: backdrop.ghost, star: "#b6c1da" })[modelData[4]]
                 opacity: modelData[6]
                 transform: Scale {
                     origin.x: 40
